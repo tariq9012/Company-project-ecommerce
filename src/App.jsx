@@ -1,4 +1,14 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import HomePage from './pages/HomePage'
+import ProductDetailPage from './pages/ProductDetailPage'
+import CategoryPage from './pages/CategoryPage'
+import CartPage from './pages/CartPage'
+import CheckoutPage from './pages/CheckoutPage'
+import { CartProvider } from './context/CartContext'
+import { WishlistProvider } from './context/WishlistContext'
+import WishlistPage from './pages/WishlistPage'
+import NewArrivalsPage from './pages/NewArrivalsPage'
+import BrandsPage from './pages/BrandsPage'
 import CreateAccountPage from './pages/CreateAccountPage'
 import CheckEmailPage from './pages/CheckEmailPage'
 import EmailVerifyPage from './pages/EmailVerifyPage'
@@ -12,9 +22,21 @@ import VerificationPage from './pages/VerificationPage'
 
 export default function App() {
   return (
+    <CartProvider>
+    <WishlistProvider>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<LoginPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/home" element={<HomePage />} />
+        <Route path="/category" element={<CategoryPage />} />
+        <Route path="/category/:style" element={<CategoryPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="/new-arrivals" element={<NewArrivalsPage />} />
+        <Route path="/brands" element={<BrandsPage />} />
+        <Route path="/product" element={<ProductDetailPage />} />
+        <Route path="/product/:id" element={<ProductDetailPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<CreateAccountPage />} />
         <Route path="/create-account" element={<CreateAccountPage />} />
@@ -31,8 +53,10 @@ export default function App() {
         <Route path="/reset-password" element={<SetNewPasswordPage />} />
         <Route path="/forgot-password/success" element={<PasswordResetSuccessPage />} />
         <Route path="/password-reset-success" element={<PasswordResetSuccessPage />} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
+    </WishlistProvider>
+    </CartProvider>
   )
 }
