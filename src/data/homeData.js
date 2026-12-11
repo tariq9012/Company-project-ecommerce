@@ -75,6 +75,6 @@ export const reviews = [
 
 export const footerColumns = [
   { title: 'COMPANY', links: ['About', 'Features', 'Works', 'Career'] },
-  { title: 'HELP', links: ['Customer Support', 'Delivery Details', 'Terms & Conditions', 'Privacy Policy'] },
+  { title: 'HELP', links: ['Return Policy', 'Delivery Details', 'Terms & Conditions', 'Privacy Policy'] },
   { title: 'FAQ', links: ['Account', 'Manage Deliveries', 'Orders', 'Payments'] },
 ]
