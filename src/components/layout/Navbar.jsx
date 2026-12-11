@@ -145,7 +145,10 @@ export default function Navbar() {
               <div className="absolute right-0 top-[calc(100%+10px)] w-[150px] rounded-lg bg-white p-3 shadow-[0_4px_20px_rgba(0,0,0,0.12)]">
                 <button
                   type="button"
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    setOpen(false)
+                    navigate('/profile')
+                  }}
                   className="flex w-full items-center gap-2 py-1.5 text-[11px] text-black hover:opacity-60"
                 >
                   <UserCircle size={14} /> My Account

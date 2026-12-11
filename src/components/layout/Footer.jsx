@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Mail } from 'lucide-react'
 import BrandLogo from '../common/BrandLogo'
 import { footerColumns } from '../../data/homeData'
@@ -21,6 +22,13 @@ const socials = [
     path: 'M12 2a10 10 0 0 0-3.200 19.500c.5.100.7-.2.700-.5v-1.700c-2.800.6-3.400-1.300-3.400-1.300-.5-1.200-1.100-1.500-1.100-1.500-.9-.6.100-.6.100-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.300 1.100 2.900.8.1-.7.4-1.100.6-1.400-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.800v2.700c0 .3.200.6.700.5A10 10 0 0 0 12 2Z',
   },
 ]
+
+// Footer links that already have a page; the rest stay as placeholders.
+const linkRoutes = {
+  'Return Policy': '/return-policy',
+  'Terms & Conditions': '/terms',
+  'Privacy Policy': '/privacy',
+}
 
 const payments = [
   { label: 'VISA', className: 'text-[#1A1F71] font-bold italic' },
@@ -95,13 +103,21 @@ export default function Footer() {
                 // Mobile: COMPANY + FAQ stack in the left column, HELP fills the right column.
                 className={i === 1 ? 'col-start-2 row-span-2 row-start-1 sm:col-auto sm:row-auto sm:row-span-1' : ''}
               >
-                <h4 className="text-[13px] font-medium uppercase tracking-[0.2em] text-black">{col.title}</h4>
+                <h4 className="text-[13px] font-medium uppercase tracking-[0.2em] text-black">
+                  {col.title === 'FAQ' ? <Link to="/faqs">{col.title}</Link> : col.title}
+                </h4>
                 <ul className="mt-5 space-y-3.5">
                   {col.links.map((l) => (
                     <li key={l}>
-                      <a href="#" className="text-[13px] text-black/60 transition hover:text-black">
-                        {l}
-                      </a>
+                      {linkRoutes[l] ? (
+                        <Link to={linkRoutes[l]} className="text-[13px] text-black/60 transition hover:text-black">
+                          {l}
+                        </Link>
+                      ) : (
+                        <a href="#" className="text-[13px] text-black/60 transition hover:text-black">
+                          {l}
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>

@@ -21,6 +21,7 @@ export default function MobileSidebar({ isOpen, onClose, user, onLogout }) {
     { label: 'New Arrivals', href: '/new-arrivals' },
     { label: 'Brands', href: '/brands' },
     { label: 'Wishlist', href: '/wishlist' },
+    { label: 'My Profile', href: '/profile' },
   ]
 
   return (

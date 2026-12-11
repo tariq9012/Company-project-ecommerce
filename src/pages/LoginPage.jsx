@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/auth/AuthLayout'
 import Button from '../components/common/Button'
 import FormInput from '../components/common/FormInput'
@@ -7,6 +7,7 @@ import { loginUser } from '../services/authService'
 import { validateEmail } from '../utils/validation'
 
 export default function LoginPage() {
+  const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errors, setErrors] = useState({})
@@ -37,7 +38,7 @@ export default function LoginPage() {
     try {
       const result = await loginUser({ email, password })
       if (result.success) {
-        setStatusMessage(`Signed in as ${result.user.email} (mock frontend session).`)
+        navigate('/', { replace: true })
       }
     } catch (err) {
       setErrors({ form: err.message || 'Unable to sign in.' })

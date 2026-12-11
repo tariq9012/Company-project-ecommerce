@@ -6,6 +6,37 @@
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || ''
 
+const TOKEN_KEY = 'afriva_token'
+const USER_KEY = 'afriva_user'
+
+/** Pulls a readable error message out of whatever shape the backend returns. */
+async function getErrorMessage(response, fallback) {
+  try {
+    const data = await response.json()
+    const detail = data?.message || data?.detail || data?.error
+    if (typeof detail === 'string') return detail
+    // FastAPI-style validation errors: detail is an array of { msg }
+    if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg
+  } catch {
+    // response had no JSON body
+  }
+  return fallback
+}
+
+export function saveSession({ token, user }) {
+  if (token) localStorage.setItem(TOKEN_KEY, token)
+  if (user) localStorage.setItem(USER_KEY, JSON.stringify(user))
+}
+
+export function getToken() {
+  return localStorage.getItem(TOKEN_KEY)
+}
+
+export function clearSession() {
+  localStorage.removeItem(TOKEN_KEY)
+  localStorage.removeItem(USER_KEY)
+}
+
 /**
  * Authenticates a user with email and password.
  * @param {{ email: string, password: string }} credentials
@@ -16,12 +47,24 @@ export async function loginUser({ email, password }) {
     const response = await fetch(`${API_BASE_URL}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email: email.trim(), password }),
     })
     if (!response.ok) {
-      throw new Error('Invalid email or password')
+      throw new Error(await getErrorMessage(response, 'Invalid email or password'))
     }
-    return response.json()
+
+    const data = await response.json()
+    // Backend response shape can vary, so check the common places for token / user
+    const payload = data?.data ?? data
+    const token = payload?.access_token ?? payload?.token ?? data?.access_token ?? data?.token
+    const user = payload?.user ?? data?.user ?? { email: email.trim() }
+
+    if (!token) {
+      throw new Error('Login succeeded but no token was returned by the server.')
+    }
+
+    saveSession({ token, user })
+    return { success: true, user, token }
   }
 
   // Mock frontend response for testing
